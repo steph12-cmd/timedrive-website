@@ -116,7 +116,6 @@ export function EnquiryForm({ type, interestLabel, interestOptions, defaultInter
           <Icon name="message" className="h-4 w-4" /> Send via WhatsApp instead
         </a>
       </div>
-      <p className="text-xs text-ink/50">Your details are only used to respond to your enquiry.</p>
     </form>
   );
 }

@@ -237,7 +237,7 @@ export const about = {
 
 export const portfolioCategories = [
   "Photography",
-  "Video Coverage",
+  "Media Coverage",
   "Graphic Design",
   "CCTV",
   "Networking & Workstations",
@@ -257,7 +257,7 @@ export type PortfolioItem = {
 export const portfolio: PortfolioItem[] = [
   // All video work is combined into ONE card that opens the YouTube channel.
   // (It links to site.youtubeUrl, so set that above. Add `image` for a thumbnail.)
-  { id: "video", title: "Video Coverage", category: "Video Coverage", description: "Events, weddings, conferences, adverts and more. Watch our work on YouTube.", href: site.youtubeUrl || undefined,  image: "/portfolio/video.jpeg",featured: true },
+  { id: "video", title: "Media Coverage", category: "Media Coverage", description: "Events, weddings, conferences, adverts and more. Watch our work on YouTube.", href: site.youtubeUrl || undefined,  image: "/portfolio/video.jpeg",featured: true },
   { id: "p1", title: "Corporate Portraits & Branding Shoot", category: "Photography", description: "Studio-quality portraits for a growing company.",  image: "/portfolio/photo.jpeg", featured: true },
   { id: "p5", title: "Brand Identity & Collateral", category: "Graphic Design", description: "Logo, colour system and printed materials.",  image: "/portfolio/brand.jpeg", featured: true },
   { id: "p4", title: "Office CCTV Installation", category: "CCTV", description: "Multi-camera CCTV system with remote viewing.",  image: "/portfolio/cctv.jpeg", featured: true },
