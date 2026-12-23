@@ -7,25 +7,23 @@ import { SHOW_PLACEHOLDER_TAGS, portfolio, portfolioCategories, type PortfolioIt
 
 const catIcon: Record<string, string> = {
   Photography: "camera",
-  Videography: "video",
+  "Video Coverage": "video",
   "Graphic Design": "palette",
-  "Media Coverage": "film",
   CCTV: "cctv",
   "Networking & Workstations": "network",
 };
 
 const catTint: Record<string, string> = {
   Photography: "from-orange-500/40 to-ink",
-  Videography: "from-sky-500/35 to-ink",
+  "Video Coverage": "from-red-500/40 to-ink",
   "Graphic Design": "from-fuchsia-500/30 to-ink",
-  "Media Coverage": "from-amber-400/35 to-ink",
   CCTV: "from-emerald-500/30 to-ink",
   "Networking & Workstations": "from-indigo-500/35 to-ink",
 };
 
 export function ProjectCard({ item }: { item: PortfolioItem }) {
-  return (
-    <article className="group overflow-hidden rounded-2xl bg-white shadow-card">
+  const card = (
+    <article className="group h-full overflow-hidden rounded-2xl bg-white shadow-card">
       <div className="relative aspect-[4/3] overflow-hidden bg-ink">
         {item.image ? (
           <Image src={item.image} alt={item.title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
@@ -34,8 +32,22 @@ export function ProjectCard({ item }: { item: PortfolioItem }) {
             <Icon name={catIcon[item.category]} className="h-12 w-12 text-white/70" strokeWidth={1.4} />
           </div>
         )}
+
         <span className="absolute left-3 top-3 rounded-full bg-ink/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">{item.category}</span>
-        {SHOW_PLACEHOLDER_TAGS && !item.image && (
+
+        {/* Cards with a link show a play button and a YouTube label */}
+        {item.href && (
+          <>
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FF0000] text-white shadow-lg transition group-hover:scale-110">
+                <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor" aria-hidden><path d="M8 5v14l11-7z" /></svg>
+              </span>
+            </span>
+            <span className="absolute bottom-3 right-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink">Watch on YouTube</span>
+          </>
+        )}
+
+        {SHOW_PLACEHOLDER_TAGS && !item.image && !item.href && (
           <span className="absolute bottom-3 right-3 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-white/80">Sample</span>
         )}
       </div>
@@ -44,6 +56,14 @@ export function ProjectCard({ item }: { item: PortfolioItem }) {
         <p className="mt-1.5 text-sm text-ink/60">{item.description}</p>
       </div>
     </article>
+  );
+
+  if (!item.href) return card;
+
+  return (
+    <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} (opens YouTube)`} className="block">
+      {card}
+    </a>
   );
 }
 

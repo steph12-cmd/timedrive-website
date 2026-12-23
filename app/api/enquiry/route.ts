@@ -58,7 +58,7 @@ export async function POST(req: Request) {
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.ENQUIRY_FROM_EMAIL || "TimeDrive Website <onboarding@resend.dev>",
-      to: [process.env.ENQUIRY_TO_EMAIL || "hello@timedrive.com"],
+      to: [process.env.ENQUIRY_TO_EMAIL || "info@timedrive.net"],
       reply_to: email || undefined,
       subject: `${type} from ${name}${interest ? ` – ${interest}` : ""}`,
       html,

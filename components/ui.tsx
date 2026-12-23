@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
+import { site } from "@/lib/site";
 
 export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
   return (
@@ -23,6 +24,16 @@ export function SectionHeading({ eyebrow, title, text, center = false, light = f
       <h2 className={`mt-2 font-display text-3xl font-bold leading-tight sm:text-4xl ${light ? "text-white" : ""}`}>{title}</h2>
       {text && <p className={`mt-4 text-lg ${light ? "text-white/70" : "text-ink/65"}`}>{text}</p>}
     </div>
+  );
+}
+
+/** "Watch on YouTube" button. Shows nothing until site.youtubeUrl is set in lib/site.ts */
+export function YouTubeButton({ label = "Watch our videos on YouTube" }: { label?: string }) {
+  if (!site.youtubeUrl) return null;
+  return (
+    <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer" className="btn bg-[#FF0000] text-white hover:bg-[#cc0000]">
+      <Icon name="youtube" className="h-4 w-4" /> {label}
+    </a>
   );
 }
 

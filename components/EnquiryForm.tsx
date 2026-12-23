@@ -24,7 +24,7 @@ export function EnquiryForm({ type, interestLabel, interestOptions, defaultInter
 
   const waText = () =>
     [
-      type === "training" ? "Hello TimeDrive, I'd like to enquire about media training." : "Hello TimeDrive, I'd like to make an enquiry.",
+      type === "training" ? "Hello TimeDrive, I'd like to enquire about your training programmes." : "Hello TimeDrive, I'd like to make an enquiry.",
       data.interest && `${interestLabel}: ${data.interest}`,
       data.name && `Name: ${data.name}`,
       data.phone && `Phone: ${data.phone}`,

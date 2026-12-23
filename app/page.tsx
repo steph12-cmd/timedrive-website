@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { ProjectCard } from "@/components/PortfolioGrid";
 import { CtaBand, SectionHeading } from "@/components/ui";
-import { SHOW_PLACEHOLDER_TAGS, portfolio, services, site, testimonials, trainingProgrammes, waLink, whyChoose } from "@/lib/site";
+import { SHOW_PLACEHOLDER_TAGS, about, portfolio, services, site, testimonials, trainingProgrammes, waLink, whyChoose } from "@/lib/site";
 
 export default function HomePage() {
   const featured = portfolio.filter((p) => p.featured).slice(0, 6);
@@ -12,16 +12,16 @@ export default function HomePage() {
       {/* Hero */}
       <section className="grid-bg relative overflow-hidden bg-ink text-white">
         <div className="pointer-events-none absolute -right-32 top-0 h-[28rem] w-[28rem] rounded-full bg-brand/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-signal/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-blue/40 blur-3xl" />
         <div className="container-x relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <p className="eyebrow">Media · Training · Technology</p>
+            <p className="eyebrow">Technology · Media · Training</p>
             <h1 className="mt-4 font-display text-4xl font-bold leading-[1.08] sm:text-6xl">
-              Capture it. Learn it.{" "}
-              <span className="text-brand">Install it.</span>
+              We don&apos;t just provide technology.{" "}
+              <span className="text-brand">We drive progress.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/70">
-              TimeDrive helps individuals, businesses, churches and institutions with professional media production, practical media training and reliable technology installation.
+              Technology solutions, media production and practical training for individuals, businesses and institutions in a fast-changing digital world.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="btn-primary">Get a Free Quote <Icon name="arrow" className="h-4 w-4" /></Link>
@@ -39,7 +39,7 @@ export default function HomePage() {
                     <Icon name={s.icon} className="h-6 w-6" />
                   </span>
                   <span className="font-display font-semibold">{s.title}</span>
-                  <Icon name="arrow" className="ml-auto h-4 w-4 text-white/40" />
+                  <Icon name="arrow" className="ml-auto h-4 w-4 shrink-0 text-white/40" />
                 </Link>
               </li>
             ))}
@@ -50,17 +50,18 @@ export default function HomePage() {
       {/* Intro */}
       <section className="section">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-center">
-          <SectionHeading eyebrow="Who we are" title="A single partner for your media and technology needs" />
-          <p className="text-lg leading-relaxed text-ink/70">
-            TimeDrive is the official name behind professional photography, video production, creative training and technology installation. We help you look better, learn faster and run on technology you can depend on.
-          </p>
+          <SectionHeading eyebrow="Who we are" title="Technology that works today and prepares you for tomorrow" />
+          <div className="space-y-4 text-lg leading-relaxed text-ink/70">
+            <p>{about.who}</p>
+            <p>{about.background}</p>
+          </div>
         </div>
       </section>
 
       {/* Services overview */}
       <section className="section bg-white">
         <div className="container-x">
-          <SectionHeading eyebrow="What we do" title="Three services, one standard of quality" center />
+          <SectionHeading eyebrow="What we do" title="Three service areas, one standard of quality" center />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {services.map((s) => (
               <article key={s.id} className="flex flex-col rounded-2xl border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:shadow-card">
@@ -72,7 +73,7 @@ export default function HomePage() {
                     <li key={i} className="flex gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{i}</li>
                   ))}
                 </ul>
-                <Link href={`/services#${s.id}`} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-brand">
+                <Link href={`/services#${s.id}`} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:text-brand">
                   Learn more <Icon name="arrow" className="h-4 w-4" />
                 </Link>
               </article>
@@ -114,12 +115,12 @@ export default function HomePage() {
       <section className="section bg-white">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Media training" title="Learn practical media skills" text="Programmes that combine theory with hands-on practice." />
+            <SectionHeading eyebrow="Training" title="Learn practical, career-focused skills" text="Training for learners, professionals and organisations, taught by people with hands-on experience." />
             <Link href="/training" className="btn-dark">All programmes</Link>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {trainingProgrammes.map((t) => (
-              <Link key={t.id} href="/training" className="group flex items-start gap-4 rounded-2xl border border-ink/10 bg-paper p-5 transition hover:border-brand">
+              <Link key={t.id} href={`/training#${t.id}`} className="group flex items-start gap-4 rounded-2xl border border-ink/10 bg-paper p-5 transition hover:border-brand">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink text-brand"><Icon name={t.icon} className="h-5 w-5" /></span>
                 <span>
                   <span className="block font-display font-semibold group-hover:text-brand-dark">{t.title}</span>
@@ -151,7 +152,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CtaBand title="Ready to start your project?" text={`Tell us what you need and we'll get back to you. Call ${site.phoneDisplay} or send an enquiry.`} />
+      <CtaBand title="Ready to start your project?" text={`Tell us what you need and we'll get back to you. Call ${site.phones[0].display} or send an enquiry.`} />
     </>
   );
 }

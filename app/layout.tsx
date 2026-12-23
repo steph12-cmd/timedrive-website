@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { site } from "@/lib/site";
+import { services, site } from "@/lib/site";
 
 const display = Sora({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -12,18 +12,19 @@ const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "sw
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Media Production, Media Training & Technology Installation`,
+    default: `${site.name} | Technology Solutions, Media Production & Training in Lagos`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   keywords: [
-    "media production", "photography", "videography", "event coverage", "graphic design",
-    "media training", "CCTV installation", "network installation", "workstation setup", "TimeDrive",
+    "technology solutions Lagos", "CCTV installation", "networking", "wifi setup", "IT support",
+    "videography", "photography", "event coverage", "LED screen hire", "live streaming",
+    "ICT training", "TimeDrive", "Ikeja", "Opebi",
   ],
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} | Media, Training & Technology`,
+    title: `${site.name} | Technology, Media & Training`,
     description: site.description,
     url: site.url,
   },
@@ -39,14 +40,11 @@ const jsonLd = {
   name: site.name,
   description: site.description,
   url: site.url,
-  telephone: site.phone,
-  email: site.email,
+  telephone: site.phones[0].tel,
+  email: site.emails[0],
+  address: { "@type": "PostalAddress", streetAddress: "Opebi", addressLocality: "Ikeja", addressRegion: "Lagos", addressCountry: "NG" },
   sameAs: site.socials.map((s) => s.href),
-  makesOffer: [
-    "Media Coverage & Production",
-    "Media Training",
-    "Technology Installation & Solutions",
-  ].map((n) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n } })),
+  makesOffer: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title } })),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

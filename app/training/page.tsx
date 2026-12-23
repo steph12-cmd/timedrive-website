@@ -5,8 +5,8 @@ import { PageHero, SectionHeading } from "@/components/ui";
 import { trainingProgrammes } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Media Training",
-  description: "Practical media training in photography, videography and video editing, graphic design, visual storytelling, media production techniques and content creation.",
+  title: "Training",
+  description: "Computer appreciation and ICT training, digital skills and certification courses, academic project support, corporate staff training and entrepreneurial skill development.",
 };
 
 export default function TrainingPage({ searchParams }: { searchParams: { programme?: string } }) {
@@ -15,9 +15,9 @@ export default function TrainingPage({ searchParams }: { searchParams: { program
   return (
     <>
       <PageHero
-        eyebrow="Media training"
-        title="Learn media skills by doing"
-        text="Our programmes combine theoretical knowledge with practical experience, so you finish able to produce real work."
+        eyebrow="Educational Academic / Training"
+        title="Practical, career-focused skills"
+        text="Training for learners, professionals and organisations, delivered by skilled professionals with hands-on experience and a practical approach."
       />
 
       <section className="section">
@@ -25,7 +25,7 @@ export default function TrainingPage({ searchParams }: { searchParams: { program
           <SectionHeading eyebrow="Programmes" title="Available training programmes" />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {trainingProgrammes.map((t) => (
-              <article key={t.id} id={t.id} className="flex flex-col rounded-2xl border border-ink/10 bg-white p-7 shadow-card">
+              <article key={t.id} id={t.id} className="flex scroll-mt-20 flex-col rounded-2xl border border-ink/10 bg-white p-7 shadow-card">
                 <div className="flex items-start gap-4">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink text-brand"><Icon name={t.icon} className="h-6 w-6" /></span>
                   <div>
@@ -34,7 +34,7 @@ export default function TrainingPage({ searchParams }: { searchParams: { program
                   </div>
                 </div>
 
-                <h4 className="mt-6 text-xs font-semibold uppercase tracking-wider text-ink/50">Skills you'll gain</h4>
+                <h4 className="mt-6 text-xs font-semibold uppercase tracking-wider text-ink/50">Skills you&apos;ll gain</h4>
                 <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
                   {t.skills.map((s) => (
                     <li key={s} className="flex gap-2 text-sm text-ink/80"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{s}</li>
@@ -58,7 +58,7 @@ export default function TrainingPage({ searchParams }: { searchParams: { program
           <div>
             <SectionHeading eyebrow="Register" title="Register or ask about a programme" text="Tell us which programme interests you and we'll share dates, fees and how to enrol." />
             <ul className="mt-8 space-y-3 text-ink/75">
-              {["Theory and practical sessions", "Suitable for beginners and improvers", "Skills for work, business, church or personal brand"].map((x) => (
+              {["Practical, hands-on learning", "For learners, professionals and organisations", "Taught by experienced professionals"].map((x) => (
                 <li key={x} className="flex gap-2"><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand" />{x}</li>
               ))}
             </ul>
