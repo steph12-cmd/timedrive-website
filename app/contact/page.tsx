@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/ui";
-import { services, site, waLink } from "@/lib/site";
+import { ride } from "@/lib/ride";
+import { activeSocials, services, site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -20,7 +21,7 @@ function IconBox({ name }: { name: string }) {
 }
 
 export default function ContactPage({ searchParams }: { searchParams: { service?: string } }) {
-  const options = services.map((s) => s.enquiry);
+  const options = [...services.map((s) => s.enquiry), ride.enquiryGeneral, ride.enquiryDriver];
   const defaultInterest = options.find((o) => o === searchParams.service);
 
   return (
@@ -79,11 +80,11 @@ export default function ContactPage({ searchParams }: { searchParams: { service?
               </div>
             </div>
 
-            {site.socials.length > 0 && (
+            {activeSocials.length > 0 && (
               <div className="rounded-2xl bg-ink p-6 text-white">
                 <h3 className="font-display font-semibold">Follow TimeDrive</h3>
                 <div className="mt-4 flex gap-2">
-                  {site.socials.map((s) => (
+                  {activeSocials.map((s) => (
                     <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}
                       className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition hover:border-brand hover:text-brand">
                       <Icon name={s.icon} className="h-4 w-4" />

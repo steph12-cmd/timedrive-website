@@ -2,7 +2,8 @@ import {
   Camera, Video, Palette, GraduationCap, Cctv, Clapperboard, Film, Sparkles,
   Layers, Hand, ShieldCheck, MessageCircle, Phone, Mail, MapPin, Clock,
   Instagram, Facebook, Youtube, Linkedin, ArrowRight, Check, Quote, Menu, X,
-  Network, Monitor, Users, BookOpen, type LucideProps,
+  Network, Monitor, Users, BookOpen, Car, Bus, Armchair, Navigation, BellRing,
+  CreditCard, Star, Receipt, Gift, Smartphone, type LucideProps,
 } from "lucide-react";
 
 const map = {
@@ -12,6 +13,8 @@ const map = {
   clock: Clock, instagram: Instagram, facebook: Facebook, youtube: Youtube,
   linkedin: Linkedin, arrow: ArrowRight, check: Check, quote: Quote, menu: Menu, x: X,
   network: Network, monitor: Monitor, users: Users, book: BookOpen,
+  car: Car, bus: Bus, armchair: Armchair, navigation: Navigation, bell: BellRing,
+  card: CreditCard, star: Star, receipt: Receipt, gift: Gift, phone2: Smartphone,
 };
 
 export type IconName = keyof typeof map;

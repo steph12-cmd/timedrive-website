@@ -9,6 +9,11 @@
 // Set to false once real content is in.
 export const SHOW_PLACEHOLDER_TAGS = true;
 
+// YouTube channel or playlist link. Paste it here once and it is used by the
+// "Watch on YouTube" buttons, the Video Coverage card and the footer icon.
+// Leave it empty ("") and all of those stay hidden / unlinked.
+const YOUTUBE_URL = "";
+
 export const site = {
   name: "TimeDrive",
   tagline: "We don't just provide technology, we drive progress.",
@@ -25,21 +30,25 @@ export const site = {
   emails: ["info@timedrive.net", "adminoffice@timedrive.net"],
   address: "Opebi, Ikeja, Lagos",
 
-  // YouTube channel or playlist link for video coverage. Paste it here and the
-  // "Watch on YouTube" buttons appear on the Portfolio and Services pages.
-  // Leave it empty ("") and the buttons stay hidden.
-  youtubeUrl: "",
+  youtubeUrl: YOUTUBE_URL,
 
-  // Social links were not provided yet. Add them here and they appear in the
-  // header area, footer and contact page automatically.
-  // Example: { name: "Instagram", href: "https://instagram.com/yourpage", icon: "instagram" }
-  socials: [] as { name: string; href: string; icon: string }[],
+  // Paste each page's link into href (e.g. "https://facebook.com/yourpage").
+  // An icon only shows in the footer and on the contact page once its href is filled in.
+  socials: [
+    { name: "Facebook", href: "", icon: "facebook" },
+    { name: "Instagram", href: "", icon: "instagram" },
+    { name: "YouTube", href: YOUTUBE_URL, icon: "youtube" },
+  ],
 };
+
+// Only the social links that have a real address
+export const activeSocials = site.socials.filter((s) => s.href);
 
 export const nav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Ride", href: "/ride" },
   { label: "Training", href: "/training" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Contact", href: "/contact" },
@@ -237,7 +246,7 @@ export const about = {
 
 export const portfolioCategories = [
   "Photography",
-  "Media Coverage",
+  "Video Coverage",
   "Graphic Design",
   "CCTV",
   "Networking & Workstations",
@@ -257,22 +266,22 @@ export type PortfolioItem = {
 export const portfolio: PortfolioItem[] = [
   // All video work is combined into ONE card that opens the YouTube channel.
   // (It links to site.youtubeUrl, so set that above. Add `image` for a thumbnail.)
-  { id: "video", title: "Media Coverage", category: "Media Coverage", description: "Events, weddings, conferences, adverts and more. Watch our work on YouTube.", href: site.youtubeUrl || undefined,  image: "/portfolio/video.jpeg",featured: true },
-  { id: "p1", title: "Corporate Portraits & Branding Shoot", category: "Photography", description: "Studio-quality portraits for a growing company.",  image: "/portfolio/photo.jpeg", featured: true },
-  { id: "p5", title: "Brand Identity & Collateral", category: "Graphic Design", description: "Logo, colour system and printed materials.",  image: "/portfolio/brand.jpeg", featured: true },
-  { id: "p4", title: "Office CCTV Installation", category: "CCTV", description: "Multi-camera CCTV system with remote viewing.",  image: "/portfolio/cctv.jpeg", featured: true },
-  { id: "p6", title: "Office Network & Workstations", category: "Networking & Workstations", description: "Structured network and workstation deployment.",  image: "/portfolio/networking.jpeg",featured: true },
-  { id: "p7", title: "Product Photography Set", category: "Photography", description: "Clean, consistent product imagery for online sales.",  image: "/portfolio/product.jpeg",featured: true },
-  { id: "p9", title: "Social Media Content Pack", category: "Graphic Design",  image: "/portfolio/social-media.jpeg", description: "A month of branded social posts and short videos." },
-  { id: "p10", title: "School Campus CCTV", category: "CCTV", image: "/portfolio/school-cctv.jpeg", description: "Perimeter and corridor camera coverage." },
-  { id: "p12", title: "Wifi & Network Configuration", category: "Networking & Workstations",  image: "/portfolio/wifi.jpeg", description: "Reliable wireless coverage across a multi-room office." },
+  { id: "video", title: "Video Coverage", category: "Video Coverage", image: "/images/portfolio/video.jpeg", description: "Events, weddings, conferences, adverts and more. Watch our work on YouTube.", href: site.youtubeUrl || undefined, featured: true },
+  { id: "p1", title: "Corporate Portraits & Branding Shoot", category: "Photography", image: "/images/portfolio/photo.jpeg", description: "Studio-quality portraits for a growing company.", featured: true },
+  { id: "p5", title: "Brand Identity & Collateral", category: "Graphic Design", image: "/images/portfolio/brand.jpeg", description: "Logo, colour system and printed materials.", featured: true },
+  { id: "p4", title: "Office CCTV Installation", category: "CCTV", image: "/images/portfolio/cctv.jpeg", description: "Multi-camera CCTV system with remote viewing.", featured: true },
+  { id: "p6", title: "Office Network & Workstations", category: "Networking & Workstations", image: "/images/portfolio/networking.jpeg", description: "Structured network and workstation deployment.", featured: true },
+  { id: "p7", title: "Product Photography Set", category: "Photography", image: "/images/portfolio/product.jpeg", description: "Clean, consistent product imagery for online sales.", featured: true },
+  { id: "p9", title: "Social Media Content Pack", category: "Graphic Design", image: "/images/portfolio/social-media.jpeg", description: "A month of branded social posts and short videos." },
+  { id: "p10", title: "School Campus CCTV", category: "CCTV", image: "/images/portfolio/school-cctv.jpeg", description: "Perimeter and corridor camera coverage." },
+  { id: "p12", title: "Wifi & Network Configuration", category: "Networking & Workstations", image: "/images/portfolio/wifi.jpeg", description: "Reliable wireless coverage across a multi-room office." },
 ];
 
 /* ───────────── Testimonials ─────────────
  * PLACEHOLDER: these are sample quotes. Replace with real client feedback. */
 
 export const testimonials = [
-{ quote: "TimeDrive set up our office network and CCTV in one visit. Everything works smoothly and they showed our staff how to use it.", name: "Samuel Johnson", role: "Office Manager" },
-  { quote: "From the cameras to the LED screens and sound, our conference looked and sounded great. The team was professional from start to finish.", name: "Angela Doris", role: "Event Host" },
-  { quote: "The training was practical from day one. I left with skills I now use every week.", name: "Adebayo Ojo", role: "Trainee" },
+  { quote: "The team covered our event beautifully and the sound and screens were spot on. We would hire them again.", name: "Sample Client", role: "Event Organiser" },
+  { quote: "Our CCTV and network were set up cleanly and we were shown exactly how to use everything.", name: "Sample Client", role: "Business Owner" },
+  { quote: "The training was practical from day one. I left with skills I now use every week.", name: "Sample Client", role: "Trainee" },
 ];

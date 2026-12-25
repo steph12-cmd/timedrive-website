@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { services, site } from "@/lib/site";
+import { activeSocials, services, site } from "@/lib/site";
 
 const display = Sora({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -43,7 +43,7 @@ const jsonLd = {
   telephone: site.phones[0].tel,
   email: site.emails[0],
   address: { "@type": "PostalAddress", streetAddress: "Opebi", addressLocality: "Ikeja", addressRegion: "Lagos", addressCountry: "NG" },
-  sameAs: site.socials.map((s) => s.href),
+  sameAs: activeSocials.map((s) => s.href),
   makesOffer: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title } })),
 };
 

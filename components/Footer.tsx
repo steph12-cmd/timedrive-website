@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nav, services, site, waLink } from "@/lib/site";
+import { activeSocials, nav, services, site, waLink } from "@/lib/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
@@ -8,14 +8,14 @@ export function Footer() {
     <footer className="bg-ink text-white/75">
       <div className="container-x grid gap-10 py-14 md:grid-cols-4">
         <div>
-          {/* The logo has a white background, so it sits in a white card on the dark footer */}
+          {/* White card so the blue part of the logo stays visible on the dark footer */}
           <span className="inline-block rounded-xl bg-white px-3 py-2">
             <Logo className="h-9" />
           </span>
           <p className="mt-4 text-sm leading-relaxed">{site.tagline}</p>
-          {site.socials.length > 0 && (
+          {activeSocials.length > 0 && (
             <div className="mt-5 flex gap-2">
-              {site.socials.map((s) => (
+              {activeSocials.map((s) => (
                 <a
                   key={s.name}
                   href={s.href}
